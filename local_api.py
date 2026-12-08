@@ -1,18 +1,8 @@
-import json
-
 import requests
 
-# TODO: send a GET using the URL http://127.0.0.1:8000
-r = None # Your code here
 
-# TODO: print the status code
-# print()
-# TODO: print the welcome message
-# print()
-
-
-
-data = {
+BASE_URL = "http://127.0.0.1:8000"
+SAMPLE_RECORD = {
     "age": 37,
     "workclass": "Private",
     "fnlgt": 178356,
@@ -29,10 +19,20 @@ data = {
     "native-country": "United-States",
 }
 
-# TODO: send a POST using the data above
-r = None # Your code here
 
-# TODO: print the status code
-# print()
-# TODO: print the result
-# print()
+def main():
+    greeting = requests.get(f"{BASE_URL}/", timeout=10)
+    greeting.raise_for_status()
+    print(f"GET / | Status Code: {greeting.status_code}")
+    print(f"Message: {greeting.json()['message']}")
+
+    prediction = requests.post(
+        f"{BASE_URL}/data/", json=SAMPLE_RECORD, timeout=10
+    )
+    prediction.raise_for_status()
+    print(f"POST /data/ | Status Code: {prediction.status_code}")
+    print(f"Result: {prediction.json()['result']}")
+
+
+if __name__ == "__main__":
+    main()
